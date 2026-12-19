@@ -26,14 +26,12 @@ const faqGraph = faqPage(
   <div class="home">
   <section class="wrap hero">
     <div>
-      <p class="eyebrow">Martín Galmarino</p>
-      <h1>Tu empresa, visible en todos los lugares donde hoy se busca</h1>
-      <p class="lead">
-        Hoy tus clientes buscan en Google y también le preguntan a una inteligencia artificial. Te ayudo a que tu empresa aparezca y esté bien descrita en esos lugares. Trabajo en buscadores desde 2007.
-      </p>
+      <p class="kicker">Consultoría en SEO, GEO y AEO</p>
+      <h1>¿Tu empresa<br /> aparece en <span>Google y en la IA?</span></h1>
+      <p class="lead">Soy Martín Galmarino. Analizo qué encuentran tus clientes cuando buscan lo que vendés y te ayudo a mejorar cómo aparece tu empresa en Google, ChatGPT y Gemini.</p>
       <div class="actions">
-        <a class="button button--primary button--lg" href="/diagnostico/">Pedí tu diagnóstico</a>
-        <a class="button button--ghost button--lg" href="/guia/">Entendé qué cambió</a>
+        <a class="button button--primary" href="/diagnostico/">Pedí un diagnóstico gratis</a>
+        <a class="more" href="#como-trabajo">Cómo trabajo ↓</a>
       </div>
     </div>
     <figure class="hero-photo">
@@ -43,89 +41,47 @@ const faqGraph = faqPage(
           alt="Martín Galmarino sonriendo, en blanco y negro, con remera negra"
           formats={['avif', 'webp']}
           widths={[480, 800, 1200]}
-          sizes="(min-width: 960px) 38rem, 100vw"
+          sizes="(min-width: 960px) 30rem, 100vw"
           layout="constrained"
           class="portrait"
           loading="eager"
           fetchpriority="high"
         />
       </div>
+      <svg aria-hidden="true" viewBox="0 0 100 100" class="star"><path stroke="currentColor" stroke-width="13" d="M50 0V100 M0 50H100 M25 6.7L75 93.3 M6.7 25L93.3 75 M6.7 75L93.3 25 M25 93.3L75 6.7"/></svg>
+      <figcaption>Martín Galmarino <span>Córdoba, Argentina</span></figcaption>
     </figure>
   </section>
+  <aside class="wrap track" aria-label="Trayectoria">
+    <span>En buscadores desde <b>2007</b></span>
+    <span>En SEO desde <b>2010</b></span>
+    <span>Cofundador de <b>Onmarc</b></span>
+    <a class="more" href="/martin-galmarino/">Sobre mí ↗</a>
+  </aside>
 
-  <section class="facts-wrap" aria-label="Recorrido">
-    <ul class="facts">
-      <li>
-        <strong>Desde 2007</strong>
-        <span>En buscadores</span>
-      </li>
-      <li>
-        <strong>Desde 2010</strong>
-        <span>Trabajo en SEO</span>
-      </li>
-      <li>
-        <strong>Desde 2015</strong>
-        <span>Co-founder de Onmarc y director de proyectos en buscadores</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section band" aria-labelledby="asi-se-busca">
-    <div class="wrap">
-      <h2 id="asi-se-busca">Así se busca hoy</h2>
-      <p class="intro">
-        La misma necesidad puede terminar en una lista de resultados, en un resumen o en un chat. En cada pestaña ves un ejemplo genérico: no es un cliente.
-      </p>
-      <SearchTabs />
+  <section class="section wrap" aria-labelledby="tres-formas">
+    <p class="kicker">Servicios</p>
+    <h2 id="tres-formas">¿Dónde te buscan tus clientes?</h2>
+    <div class="lines">
+      {services.map((item, index) => (
+        <a href={item.href}>
+          <small>0{index+1} / {item.name}</small>
+          <h3>{['En Google', 'En un chat con IA', 'En respuestas directas'][index]}</h3>
+          <p>{['Reviso si Google puede leer tu sitio y si tenés una página que responda a cada búsqueda importante.', 'Analizo qué dicen los asistentes sobre tu marca y qué fuentes usan para describirla.', 'Organizo las preguntas y respuestas de tu sitio para que sea fácil identificar y citar un dato concreto.'][index]}</p>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
     </div>
   </section>
 
-  <section class="section" aria-labelledby="dato">
-    <div class="wrap">
-      <h2 id="dato">El dato que incomoda</h2>
-      <p class="stat">45,5%</p>
-      <p class="stat-copy">
-        de los adultos en Argentina usa IA generativa para fines personales. La búsqueda de información figura entre los usos más comunes.
-      </p>
-      <p class="note">
-        Fuente:
-        <a
-          href="https://www.utdt.edu/nota_prensa.php?id_item_menu=25279&id_nota_prensa=23080"
-          rel="noopener noreferrer"
-        >
-          CEPE-UTDT y Fundar, encuesta nacional, agosto-septiembre 2025
-          <span class="visually-hidden"> (se abre en una pestaña nueva)</span>
-        </a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="section band" aria-labelledby="tres-formas">
-    <div class="wrap">
-      <h2 id="tres-formas">Tres formas de ser visible</h2>
-      <div class="cards">
-        {
-          services.map((item) => (
-            <a class="card" href={item.href}>
-              <h3>{item.name}</h3>
-              <p>{item.line}</p>
-              <span class="card__go">Ver {item.name}</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section band-blue">
-    <div class="wrap cta">
+  <section class="section band">
+    <div class="wrap split">
       <div>
-        <h2>¿Vemos cómo aparece tu empresa?</h2>
-        <p class="intro">
-          Reviso cómo aparece tu empresa en Google y qué responden ChatGPT, Gemini y Perplexity sobre tu rubro. El diagnóstico es gratuito y te devuelvo un informe corto.
-        </p>
+        <p class="kicker">Ejemplo ilustrativo</p>
+        <h2>Una búsqueda, distintas respuestas</h2>
+        <p class="intro">Cambiá de pestaña para ver dónde podría aparecer una misma empresa ficticia en cada plataforma.</p>
       </div>
-      <a class="button button--primary button--lg" href="/diagnostico/">Pedí tu diagnóstico</a>
+      <SearchTabs />
     </div>
   </section>
 
@@ -133,7 +89,7 @@ const faqGraph = faqPage(
     <div class="wrap">
       <h2 id="como-trabajo">Cómo trabajo</h2>
       <p class="intro">
-        El recorrido es el mismo si tenés una pyme, varias sucursales o un e-commerce. Cambia la escala, no el orden.
+        Empezamos con una pregunta concreta que haría un cliente. Después vemos si tu empresa aparece, qué se dice de ella y qué conviene cambiar.
       </p>
       <ul class="chips">
         {audiences.map((item) => <li>{item}</li>)}
@@ -152,25 +108,19 @@ const faqGraph = faqPage(
     </div>
   </section>
 
-  <section class="section band" aria-labelledby="quien">
-    <div class="wrap person">
+  <section class="section band-blue">
+    <div class="wrap cta">
       <div>
-        <h2 id="quien">Quién está detrás</h2>
-        <p>
-          Trabajo en buscadores desde 2007 y en SEO desde 2010. Hoy soy co-founder de Onmarc, en Córdoba, donde dirijo los proyectos de buscadores desde 2015. Antes fui SEO Manager en Tecnofits y Coordinador SEO en Vittalia, y también fui docente de SEO, Google Ads y Analytics.
-        </p>
-        <p>
-          Trabajo con dueños, gerentes y equipos de empresas que quieren ser encontradas en Google y recomendadas por la inteligencia artificial, aunque no tengan un área interna para esto.
-        </p>
-        <p><a href="/martin-galmarino/">Conocé mi recorrido</a></p>
+        <h2>¿Revisamos tu sitio?</h2>
+        <p class="intro">Mandame tu web y una consulta típica de tus clientes por LinkedIn. Te devuelvo un informe breve y gratuito con lo que encontré en Google y en los asistentes de IA.</p>
       </div>
+      <a class="button button--primary" href={site.author.linkedin} rel="me noopener noreferrer">Escribime por LinkedIn</a>
     </div>
   </section>
-
   <section class="section" aria-labelledby="recursos">
     <div class="wrap">
-      <h2 id="recursos">Para entender qué cambió</h2>
-      <p class="intro">Tres lecturas cortas, en lenguaje de empresa. Después, si hace falta, vemos tu caso.</p>
+      <h2 id="recursos">Guías para empresas</h2>
+      <p class="intro">Tres lecturas para entender cómo cambió la búsqueda.</p>
       <div class="resources">
         {
           guides.map((item, index) => (
@@ -232,16 +182,5 @@ const faqGraph = faqPage(
     </div>
   </section>
 
-  <section class="section band-blue">
-    <div class="wrap cta">
-      <div>
-        <h2>Pedí tu diagnóstico</h2>
-        <p class="intro">
-          Es gratuito: reviso cómo aparece tu empresa en Google y qué responden ChatGPT, Gemini y Perplexity sobre tu rubro, y te devuelvo un informe corto.
-        </p>
-      </div>
-      <a class="button button--primary button--lg" href="/diagnostico/">Pedí tu diagnóstico</a>
-    </div>
-  </section>
   </div>
 </BaseLayout>

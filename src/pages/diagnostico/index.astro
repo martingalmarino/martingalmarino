@@ -8,17 +8,20 @@ const description =
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="section">
-    <div class="wrap">
-      <h1>Pedí tu diagnóstico</h1>
-      <p class="lead">
-        El diagnóstico es gratuito. Revisamos cómo aparece la empresa en Google y qué responden ChatGPT, Gemini y
-        Perplexity sobre el rubro, y devolvemos un informe corto.
-      </p>
-      <p>El formulario todavía no está en el sitio. Mientras tanto, podés escribirme por LinkedIn.</p>
-      <p>
-        <a class="button button--primary" href={site.author.linkedin} rel="me noopener noreferrer">LinkedIn</a>
-      </p>
+  <section class="section wrap split contact">
+    <div>
+      <p class="kicker">Diagnóstico gratuito</p>
+      <h1>Veamos qué encuentran tus clientes.</h1>
+      <p>Reviso tu presencia en Google, ChatGPT, Gemini y Perplexity. Te devuelvo un informe breve con los resultados y qué conviene mejorar primero.</p>
+    </div>
+    <div class="brief">
+      <h2>¿Qué necesito?</h2>
+      <ol>
+        <li>La dirección de tu sitio web.</li>
+        <li>El producto o servicio que querés posicionar.</li>
+        <li>Una pregunta que suelen hacerte tus clientes.</li>
+      </ol>
+      <a class="button button--primary" href={site.author.linkedin} rel="me noopener noreferrer">Escribime por LinkedIn</a>
     </div>
   </section>
 </BaseLayout>

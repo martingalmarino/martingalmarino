@@ -3,7 +3,7 @@ const path = Astro.url.pathname;
 
 const links = [
   { href: '/servicios/', label: 'Servicios' },
-  { href: '/guia/', label: 'Entender la búsqueda' },
+  { href: '/guia/', label: 'Guías' },
   { href: '/blog/', label: 'Blog' },
   { href: '/martin-galmarino/', label: 'Sobre mí' },
 ];
@@ -20,12 +20,12 @@ function current(href: string) {
       <span class="brand__mark" aria-hidden="true">MG</span>
       <span>Martín Galmarino</span>
     </a>
-    <details class="menu">
-      <summary class="menu__button">
-        <span class="visually-hidden">Abrir menú</span>
+    <div class="menu">
+      <button class="menu__button" aria-expanded="false" aria-controls="navigation">
+        <span class="visually-hidden">Menú</span>
         <span class="menu__icon" aria-hidden="true"></span>
-      </summary>
-      <nav class="nav" aria-label="Principal">
+      </button>
+      <nav id="navigation" class="nav" aria-label="Principal">
         {
           links.map((link) => (
             <a href={link.href} aria-current={current(link.href)}>
@@ -33,8 +33,25 @@ function current(href: string) {
             </a>
           ))
         }
-        <a class="button button--primary" href="/diagnostico/">Pedí tu diagnóstico</a>
+        <a class="button button--primary" href="/diagnostico/">Diagnóstico gratis</a>
       </nav>
-    </details>
+    </div>
   </div>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu__button');
+  if (toggle) {
+    const close = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true')));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        close();
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (event.target instanceof Element && !event.target.closest('.menu__button')) close();
+    });
+  }
+</script>
